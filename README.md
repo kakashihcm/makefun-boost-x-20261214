@@ -1,5 +1,9 @@
 # Willow Relay
 
+[![make.fun](https://make.fun/badge/boost-x-daily-20261213-2000.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/rank.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000/leaderboard)
+[![reward](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/reward.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+
 [![Bounty](https://img.shields.io/badge/make.fun-boost--x--daily--20261213--2000-blue)](https://make.fun/bounty/boost-x-daily-20261213-2000)
 [![Repository](https://img.shields.io/badge/GitHub-kakashihcm%2Fmakefun--boost--x--20261214-black)](https://github.com/kakashihcm/makefun-boost-x-20261214)
 
