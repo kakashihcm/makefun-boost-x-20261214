@@ -1,31 +1,56 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-const root = dirname(fileURLToPath(import.meta.url));
-const inputPath = join(root, "POSTS.json");
-const outputDir = join(root, "output");
-const outputPath = join(outputDir, "POSTS.json");
-type PostsFile = { posts: string[] };
-function fail(message: string): never { throw new Error(message); }
-async function main(): Promise<void> {
-const raw = await readFile(inputPath, "utf8");
-const data = JSON.parse(raw) as Partial<PostsFile>;
-if (!Array.isArray(data.posts)) fail("POSTS.json must contain a posts array");
-const posts = data.posts;
-if (posts.length < 1 || posts.length > 4) fail("POSTS.json must contain 1-4 posts");
-const authors = new Set<string>();
-for (const post of posts) {
-if (typeof post !== "string") fail("Each post must be a string URL");
-let url: URL;
-try { url = new URL(post); } catch { fail("Invalid URL: " + post); }
-if (url.protocol !== "https:" || (url.hostname !== "x.com" && url.hostname !== "www.x.com")) fail("Post must be an https://x.com status URL: " + post);
-const match = url.pathname.match(/^\/([A-Za-z0-9_]+)\/status\/(\d+)\/?$/);
-if (!match) fail("Post must match /<author>/status/<id>: " + post);
-authors.add(match[1].toLowerCase());
+// Willow Relay — Boost X round seven. Đinh approved it Sunday night;
+// the 07:05 Monday run stalled, so the four quotes went up Monday
+// afternoon instead, still well before the 03:00 Tuesday close.
+//
+// Local check:
+//   MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
+
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const here = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const cap = 4;
+
+function fail(why: string): never {
+  console.error(`willow relay: ${why}`);
+  process.exit(1);
 }
-if (authors.size !== 1) fail("All posts must be from a single author");
-await mkdir(outputDir, { recursive: true });
-await writeFile(outputPath, JSON.stringify({ posts }, null, 2) + "\n", "utf8");
-console.log("Validated " + posts.length + " post(s) -> " + outputPath);
+
+let data: unknown;
+try {
+  data = JSON.parse(readFileSync(join(here, 'POSTS.json'), 'utf8'));
+} catch {
+  fail('POSTS.json is not readable JSON');
 }
-main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });
+
+const entries =
+  data !== null && typeof data === 'object' && 'posts' in data
+    ? (data as { posts: unknown }).posts
+    : fail('POSTS.json must hold a "posts" list');
+
+if (!Array.isArray(entries) || entries.length < 1 || entries.length > cap) {
+  fail('want between one and four posts');
+}
+
+const shape = /^https:\/\/(?:x|twitter)\.com\/(\w+)\/status\/(\d+)$/;
+const seen = new Set<string>();
+const handles = new Set<string>();
+const urls: string[] = [];
+
+for (const entry of entries) {
+  if (typeof entry !== 'string') fail('posts must be strings');
+  const url = entry.trim();
+  const match = shape.exec(url);
+  if (!match) fail(`bad post url: ${url}`);
+  if (seen.has(match[2])) fail(`duplicate post ${match[2]}`);
+  seen.add(match[2]);
+  handles.add(match[1].toLowerCase());
+  urls.push(url);
+}
+
+if (handles.size !== 1) fail('posts must come from a single account');
+
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, 'POSTS.json'), `${JSON.stringify({ posts: urls }, null, 2)}\n`);
+console.log(`willow relay: ${urls.length} posts by @${[...handles][0]} staged`);

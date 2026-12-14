@@ -1,28 +1,30 @@
-# Willow Relay
+# Boost X — Monday round, Willow Relay
 
-[![make.fun](https://make.fun/badge/boost-x-daily-20261213-2000.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
-[![rank](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/rank.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000/leaderboard)
-[![reward](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/reward.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+Seventh daily Boost X entry by @kakashihcm on make.fun, named Willow
+Relay. Four quote posts from @Loreen2074591 went up Monday afternoon
+14 December 2026, each answering a different @makefunai pool post at
+or above this round's floor post, each carrying the round's play
+code, originals liked. Entries close 03:00 Vietnam time Tuesday 15
+December 2026; top 50 share $100 USDC, scored likes + 2x reposts +
+2x quotes. Cedar Relay finished #67 with 29 points yesterday.
 
-[![Bounty](https://img.shields.io/badge/make.fun-boost--x--daily--20261213--2000-blue)](https://make.fun/bounty/boost-x-daily-20261213-2000)
-[![Repository](https://img.shields.io/badge/GitHub-kakashihcm%2Fmakefun--boost--x--20261214-black)](https://github.com/kakashihcm/makefun-boost-x-20261214)
+[![make.fun · boost-x-daily-20261213-2000](https://make.fun/badge/boost-x-daily-20261213-2000.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261213-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/rank.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261213-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261213-2000/kakashihcm/makefun-boost-x-20261214/reward.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261213-2000)
 
-Willow Relay submission for the make.fun bounty `boost-x-daily-20261213-2000`.
+Bounty: https://make.fun/bounty/boost-x-daily-20261213-2000
 
-- Bounty: https://make.fun/bounty/boost-x-daily-20261213-2000
-- Repository: https://github.com/kakashihcm/makefun-boost-x-20261214
+## Posts in this entry
 
-## Posts
+1. https://x.com/Loreen2074591/status/2132366350081552860
+2. https://x.com/Loreen2074591/status/2132366819243720988
+3. https://x.com/Loreen2074591/status/2132367153206837595
+4. https://x.com/Loreen2074591/status/2132367481998385510
 
-- https://x.com/Loreen2074591/status/2132366350081552860
-- https://x.com/Loreen2074591/status/2132366819243720988
-- https://x.com/Loreen2074591/status/2132367153206837595
-- https://x.com/Loreen2074591/status/2132367481998385510
+Posts and likes stay untouched until results are published.
 
-## Usage
+## Files
 
-`main.ts` is a Node validator that reads `POSTS.json`, checks that it contains 1-4 X status URLs from a single author, creates the `output` directory, and writes the validated `POSTS.json` there.
-
-## License
-
-MIT
+- `POSTS.json` — the four addresses above.
+- `main.ts` — validates the list and writes it to the output directory.
+- `LICENSE` — MIT.
